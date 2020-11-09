@@ -30,3 +30,7 @@ One of the central services as all data belongs to the specific stakeholder.
 - account.user.api.oswee.com
 - profile.user.api.oswee.com
 - stakeholder.user.api.oswee.com
+
+## Links
+
+- https://cloud.google.com/apis/design/naming_convention#product_names

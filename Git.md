@@ -14,3 +14,16 @@ link with the link pattern provided above.
 
 GitHub uses [github/gollum](https://github.com/gollum/gollum) to handle Wiki pages.
 While in the latest versions of Gollum Subdirectories are handled, they unfortunately will be flattened out in the Wiki pages.
+
+## Video
+
+Embeded videos is not supported.
+
+Use `[![IMAGE ALT TEXT](http://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](http://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID_HERE "Video Title")`
+
+    <iframe width="560" height="315"
+src="https://www.youtube.com/embed/MUQfKFzIOeU" 
+frameborder="0" 
+allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+allowfullscreen></iframe>
+

@@ -1,7 +1,3 @@
----
-key: value
----
-
 # Git
 
 How to implement Wiki review process:

@@ -1,23 +1,10 @@
-Scratchpad.
+Wellcome to the Prime repository.
 
-Wss Gateway should just do the request forwarding. No any other logic should go there. This means, that every public endpoint should know how to register itself in the Gateway. Or... service names can be used as a parameter.
+This is my sandbox monolyth repository to test various tools, patterns, workflows, etc.
 
-```ts
-{
-  service: "core.api.oswee.com", // <---
-  ....
-  rpc: "SubscribeModulesChannel",
-  message: {
-    name: "SubscribeModulesChannelRequest",
-    body: {
-      parent: action.payload.id,
-      page_size: action.payload.pageSize,
-      page_token: action.payload.pageToken,
-    },
-  },
-}
-```
-So, by the service name Wss Gateway can try to call that service directly. If it fails, returns just an error. This way i don't need probably to maintain whole service registry thing.
+Think of it as quite messy workshop.
 
-Other thing to keep on mind is the "event store". As i imagine... every single wss message should be captured in the "even store" (Kafka). Later the downstream will handle that message.
+None of applications, packages, modules are in production state. I move code around quite heavily.
 
+I started this Wiki as a experimet of how well existing GitHub tooling suits modern development workflows.
+ATM... i'm not sure is this Wiki format good enough to handle complex Wikis in monorepository setting. It feels quite limited in comparison to any other tool.

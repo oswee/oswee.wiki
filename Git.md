@@ -9,7 +9,7 @@ for username and password.
 If you already cloned repository over `https` then edit `./git/config` file of the Wiki repository and replace the `https`
 link with the link pattern provided above.
 
-# GitHub Wiki Subdirectories
+## Subdirectories
 
 GitHub uses [github/gollum](https://github.com/gollum/gollum) to handle Wiki pages.
 While in the latest versions of Gollum Subdirectories are handled, they unfortunately will be flattened out in the Wiki pages.

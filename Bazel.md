@@ -1,3 +1,16 @@
+Bazel is very unopionioated and flexible build system. This leads to significant larning curve and complexity.
+Once you will be done with core concepts and will start to dive into different roles, my best advice could be
+to not mix different Bazel rules (external workspaces) into your famous "monorepository".
+Keep the idea about "monorepository" for a while aside. Instead for every stack, let's say, Go, make a separate directory
+and workspace. Play with `rules_go` in isolation. Make it work. Build some service. Next, create a new repository for `rules_nodejs`. Play with it.
+Compile some TypeScript.
+Same goes for any other rules.
+If you will throw everything into your "monorepository" at very beginning, you will encounter hard to debug and reason about issues.
+Keeping rules in izolation will narrow the debug surface.
+
+Only once you are familiar with every rule set, start to combine them one with other.
+Remember, that ordering in WORKSPACE file matters.
+
 # Gazelle
 
 Gazelle by default does not handle dependencies and you should [manually](https://github.com/bazelbuild/rules_go#adding-external-repositories) add `go_repository()` of every external dependency to the WORKSPACE. While for a small projects it's doable, for the larger ones that will end up with huge mess.
@@ -66,3 +79,20 @@ The first one is proven to be working, but the later is met in the wild as well.
 ATM i am not yet aware what the difference is. Probably the first one is the result of the newest releases.
 
 TODO: Need extra research.
+
+## NodeJS
+
+Ideally you should use self-compiled (vendored) Yarn and Node versions. But for small projects or Solo developers
+that most likely will be an overkill.
+
+Bazel supports subset of versions of Node and Yarn. You can check the supported versions in
+https://github.com/bazelbuild/rules_nodejs/blob/stable/nodejs/private/node_versions.bzl and
+https://github.com/bazelbuild/rules_nodejs/blob/stable/nodejs/private/yarn_versions.bzl.
+
+While NPM is supported, Angular team recomends to use Yarn ar package manager in Bazel reporitory. https://github.com/angular/angular/blob/989e840cce7ebe94311ae898786e09b1b41ce7f6/package.json#L13
+
+But, ATM Yarn 2 is not supported: https://github.com/bazelbuild/rules_nodejs/issues/1599
+
+## SASS
+
+Look for the available versions there: https://github.com/bazelbuild/rules_sass/tags

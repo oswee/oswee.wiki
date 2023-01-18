@@ -4,6 +4,8 @@
 
 All environments should be applied in particular order. Same applies for teardown.
 
+To execute Terraform modules you must be in `//terraform` directory.
+
 ```bash
 cd ./terraform
 ```
